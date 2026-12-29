@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: ws: wss: https: http://localhost:*;" />
   <title>Skyline Pool</title>
-  <script type="module" crossorigin src="./assets/index-BaRmCgfD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CqOkACcY.css">
+  <script type="module" crossorigin src="./assets/index-Dtvz-0CW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DkBV7eXi.css">
 </head>
 <body>
   <canvas id="gl"></canvas>
@@ -78,12 +78,13 @@
 
     <section class="pane hidden panel" data-pane="profile">
       <div class="pf-head"><div id="pfFace"></div><div class="pf-id"><h2 id="pfName"></h2><div class="lvl-line"><b id="pfLevel"></b><span id="pfNext"></span></div><i class="xp wide"><i id="pfXp"></i></i><button class="btn small ghost" id="pfLook">Mudar de personagem</button></div></div>
-      <nav class="subtabs" id="pfTabs"><button data-p="sum" class="on">Resumo</button><button data-p="hist">Partidas</button><button data-p="account">Conta</button></nav>
+      <nav class="subtabs" id="pfTabs"><button data-p="sum" class="on">Resumo</button><button data-p="hist">Partidas</button><button data-p="replays">Replays</button><button data-p="account">Conta</button></nav>
       <div class="scroll">
         <div data-p="sum"><dl class="facts grid" id="statsGrid"></dl>
           <h3>Últimas partidas</h3><div class="form" id="pfForm"></div><p class="pf-avg" id="pfAvg"></p>
           <h3>Locais</h3><div class="pf-venues" id="pfVenues"></div></div>
         <div data-p="hist" class="hidden" id="pfHistory"></div>
+        <div data-p="replays" class="hidden" id="pfReplays"></div>
         <div data-p="account" class="hidden"><h3>Nome de utilizador</h3>
           <span class="user-row"><span class="at">@</span><input id="sName" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="o_teu_nome" aria-label="Nome de utilizador" /><button class="btn small primary" id="sNameSave">Guardar</button></span>
           <p class="user-hint" id="sNameHint"></p></div>
@@ -243,6 +244,27 @@
       <button class="hb only" id="btnPause" title="Pausa (Esc)" aria-label="Pausa"><i class="ic" data-ic="pause"></i></button>
     </div>
   </div>
+  <!-- REVER UMA PARTIDA -->
+  <div id="replay" class="hidden">
+    <div class="rp-top"><div class="rp-info"><b id="rpWho"></b><small id="rpN"></small></div>
+      <nav class="subtabs rp-tabs"><button id="rpAll">Jogo todo</button><button id="rpBest"></button></nav>
+      <button class="btn small" id="rpClose" title="Sair (Esc)"><i class="ic" data-ic="close"></i>Sair</button></div>
+    <div class="rp-title" id="rpTitle"></div>
+    <div class="rp-rec"><i></i><b id="rpRecT"></b><button class="btn small" id="rpStop">Parar e guardar</button></div>
+    <div class="rp-ctl">
+      <div class="rp-bar" id="rpBar" role="slider" tabindex="0" aria-label="Posição na partida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rp-marks" id="rpMarks"></div><div class="rp-fill" id="rpFill"></div><i class="rp-knob" id="rpKnob"></i></div>
+      <div class="rp-row">
+        <button class="hb only" id="rpPrev" title="Tacada anterior" aria-label="Tacada anterior"><i class="ic" data-ic="prev"></i></button>
+        <button class="hb only rp-play" id="rpPlay"><i class="ic"></i></button>
+        <button class="hb only" id="rpNext" title="Tacada seguinte" aria-label="Tacada seguinte"><i class="ic" data-ic="next"></i></button>
+        <button class="hb only rp-speed" id="rpSpeed" title="Velocidade (S)"></button>
+        <span class="rp-gap"></span>
+        <button class="hb" id="rpCam" title="Câmara (V)"><i class="ic" data-ic="camera"></i><b id="rpCamT"></b></button>
+        <button class="hb" id="rpSave" title="Guardar este momento no Perfil (G)"><i class="ic" data-ic="star"></i><b id="rpSaveT"></b></button>
+        <button class="hb" id="rpVideo" title="Gravar um ficheiro de vídeo"><i class="ic" data-ic="film"></i><b id="rpVideoT"></b></button>
+      </div>
+    </div>
+  </div>
   <div class="toasts" id="toasts"></div>
   <div class="fps hidden" id="fps"></div>
 
@@ -264,6 +286,7 @@
     <div class="end-rewards" id="endRewards"></div>
     <div class="end-level hidden" id="endLevel"><div class="lvl-line"><b id="endLvl"></b><span id="endNext"></span></div><i class="xp wide"><i id="endXp"></i></i></div>
     <dl class="facts" id="endStats"></dl>
+    <div class="end-replay" id="endReplay"><button class="btn small" id="btnReplay"><i class="ic" data-ic="film"></i>Rever a partida</button><button class="btn small" id="btnBest"><i class="ic" data-ic="star"></i><span id="btnBestT"></span></button></div>
     <div class="actions"><button class="btn" id="btnMenu"><i class="ic" data-ic="home"></i>Menu</button><button class="btn primary" id="btnAgain"><i class="ic" data-ic="again"></i>Jogar outra vez</button></div>
   </div></div>
 
